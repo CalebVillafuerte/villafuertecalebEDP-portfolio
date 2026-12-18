@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ========================================
+         1. PAGE METADATA
+    ========================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Contact page and interactive location map for Caleb Villafuerte's portfolio."
+    >
+
+    <title>Contact & Location Map | Caleb Villafuerte</title>
+
+
+    <!-- ========================================
+         2. GOOGLE FONTS
+    ========================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ========================================
+         3. LEAFLET MAP STYLESHEET
+    ========================================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+
+
+    <!-- ========================================
+         4. CUSTOM CSS
+    ========================================= -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- ========================================
+         5. JAVASCRIPT FILES
+    ========================================= -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/map.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         6. SKIP NAVIGATION LINK
+    ========================================= -->
+
+    <a class="skip-link" href="#main">
+        Skip to content
+    </a>
+
+
+    <!-- ========================================
+         7. HEADER AND NAVIGATION
+    ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container nav-wrap">
+
+            <!-- Website Brand -->
+            <a class="brand" href="index.html">
+
+                <span class="brand-mark">CV</span>
+
+                <span>
+                    CVjai
+                </span>
+
+            </a>
+
+
+            <!-- Mobile Navigation Toggle -->
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+
+            <!-- Main Navigation -->
+            <nav
+                class="nav-links"
+                id="nav-links"
+                aria-label="Main navigation"
+            >
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="home.html">
+                    About Me
+                </a>
+
+                <a href="portfolio.html">
+                    Portfolio
+                </a>
+
+                <a class="active" href="contact.html">
+                    Contact
+                </a>
+
+                <!-- Dark Mode Toggle -->
+                <button
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    type="button"
+                    aria-label="Toggle dark mode"
+                >
+                    ◐
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         8. MAIN CONTENT
+    ========================================= -->
+
+    <main id="main">
+
+
+        <!-- ========================================
+             9. CONTACT PAGE HERO SECTION
+        ========================================= -->
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <p class="eyebrow">
+                    GET IN TOUCH · MY COMMUNITY
+                </p>
+
+                <h1>
+                    Places that are
+                    <span>part of my journey.</span>
+                </h1>
+
+                <p>
+                    Explore the locations around Manolo Fortich, Bukidnon,
+                    including my home, school, and nearby community establishments.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             10. INTERACTIVE LOCATION MAP SECTION
+        ========================================= -->
+
+        <section class="section container">
+
+            <!-- Map Introduction -->
+            <div class="map-intro">
+
+                <div>
+
+                    <p class="eyebrow">
+                        INTERACTIVE LEAFLET MAP
+                    </p>
+
+                    <h2>
+                        My location
+                        <span>guide.</span>
+                    </h2>
+
+                    <p class="section-lead">
+                        The map contains 12 markers. Select a marker or a
+                        location in the list to view its details.
+                    </p>
+
+                </div>
+
+
+                <!-- Location Counter -->
+                <div class="map-count">
+
+                    <strong>12</strong>
+
+                    <span>
+                        LOCATIONS
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Map and Location List Layout -->
+            <div class="map-layout">
+
+                <!-- Leaflet Map Container -->
+                <div
+                    id="location-map"
+                    class="location-map"
+                    role="application"
+                    aria-label="Interactive map showing 12 locations in Manolo Fortich, Bukidnon"
+                ></div>
+
+
+                <!-- Location List Panel -->
+                <aside class="location-panel">
+
+                    <div class="location-panel-head">
+
+                        <h3>
+                            Location list
+                        </h3>
+
+                        <span>
+                            01—12
+                        </span>
+
+                    </div>
+
+
+                    <!-- JavaScript Generated Location Buttons -->
+                    <div
+                        id="location-list"
+                        class="location-list"
+                    ></div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             11. GET IN TOUCH CONTACT SECTION
+        ========================================= -->
+
+        <section class="contact-section">
+
+            <div class="contact-container">
+
+                <!-- LEFT SIDE: CONTACT INFORMATION -->
+                <div class="contact-intro">
+
+                    <p class="eyebrow">
+                        LET'S CONNECT
+                    </p>
+
+                    <h2>
+                        Get in Touch
+                    </h2>
+
+                    <h3>
+                        I'd like to hear from you!
+                    </h3>
+
+                    <p>
+                        If you have any inquiries or just want to
+                        say hi, please use the contact form!
+                    </p>
+
+
+                    <!-- Email Address -->
+                    <div class="contact-email">
+
+                        <span class="email-icon">✉</span>
+
+                        <a href="mailto:villafuertecaleb09@gmail.com">
+                            villafuertecaleb09@gmail.com
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE: CONTACT FORM -->
+                <div class="contact-form-wrapper">
+
+                    <form
+                        action="https://formsubmit.co/villafuertecaleb09@gmail.com"
+                        method="POST"
+                    >
+
+                        <!-- Form Settings -->
+                        <input
+                            type="hidden"
+                            name="_subject"
+                            value="New Portfolio Contact Message"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="_captcha"
+                            value="true"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="_template"
+                            value="table"
+                        >
+
+
+                        <!-- First Name and Last Name -->
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="first-name">
+                                    First Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="first-name"
+                                    name="First Name"
+                                    placeholder="Your first name"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="last-name">
+                                    Last Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="last-name"
+                                    name="Last Name"
+                                    placeholder="Your last name"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Email Field -->
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email *
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="@gmail.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Message Field -->
+                        <div class="form-group">
+
+                            <label for="message">
+                                Message
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                placeholder="Write your message here..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- Submit Button -->
+                        <button
+                            type="submit"
+                            class="contact-submit"
+                        >
+                            Send
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             12. CONTACT CALL-TO-ACTION SECTION
+        ========================================= -->
+
+        <section class="section section-soft">
+
+            <div class="container contact-bottom">
+
+                <div>
+
+                    <p class="eyebrow">
+                        THANK YOU
+                    </p>
+
+                    <h2>
+                        Thank you for
+                        <span>visiting.</span>
+                    </h2>
+
+                    <p>
+                        Thank you for taking the time to explore my portfolio.
+                        I appreciate your visit!
+                    </p>
+
+                </div>
+
+
+                <!-- Portfolio Activities Link -->
+                <a
+                    class="button button-primary"
+                    href="portfolio.html"
+                >
+                    Explore My Activities ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         13. FOOTER
+    ========================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+            <!-- Footer Brand -->
+            <a class="brand footer-brand" href="index.html">
+
+                <span class="brand-mark">CV</span>
+
+                <span>
+                    CVjai
+                </span>
+
+            </a>
+
+
+            <!-- Copyright -->
+            <p>
+                © 2026 · MADE WITH CURIOSITY ✦
+            </p>
+
+
+            <!-- Back to Top Link -->
+            <a href="#main">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
